@@ -24,15 +24,15 @@ A partir da pasta BellaGata/, você pode executar os principais comandos diretam
 Se você ainda não tem um serviço MySQL/MariaDB rodando localmente:
 
 ### 1. Via MySQL Installer / MariaDB MSI (recomendado para uso diário):
-  Instale o MySQL Community Server ou MariaDB Server incluindo o serviço do Windows (ex.: `MySQL80` ou `MariaDB`).
-  Verifique/inicie o serviço pelo PowerShell (como Administrador):
+  - Instale o MySQL Community Server ou MariaDB Server incluindo o serviço do Windows (ex.: `MySQL80` ou `MariaDB`).
+  - Verifique/inicie o serviço pelo PowerShell (como Administrador):
   ```
   Get-Service *mysql*, *maria*
   Start-Service MySQL80   # ou Start-Service MariaDB
   ```
 
 ### 2. Ou via servidor portátil / XAMPP / Laragon:
-Caso utilize XAMPP/Laragon ou uma distribuição ZIP do MariaDB/MySQL, inicie o daemon (`mysqld.exe` ou `mariadbd.exe`) na porta `3306` antes de subir o Backend.
+- Caso utilize XAMPP/Laragon ou uma distribuição ZIP do MariaDB/MySQL, inicie o daemon (`mysqld.exe` ou `mariadbd.exe`) na porta `3306` antes de subir o Backend.
 
 ### 3. Crie o banco de dados `bellagata`:
 ```
@@ -41,7 +41,7 @@ CREATE DATABASE IF NOT EXISTS bellagata CHARACTER SET utf8mb4 COLLATE utf8mb4_un
 ### 4. Confira se DB_HOST, DB_PORT, DB_USER, DB_PASSWORD e DB_NAME em Backend/.env correspondem às credenciais do seu servidor local.
    
 ## 2. Banco e API (Backend)
-No terminal, a partir da pasta BellaGata/:
+- No terminal, a partir da pasta BellaGata/:
 
 `cd Backend
 npm ci
@@ -49,27 +49,31 @@ cd ..
 npm run db:setup
 npm run dev:backend`
 
-A API inicia em `http://localhost:3000`. Para criar o primeiro administrador, configure temporariamente `ADMIN_SENHA` em Backend/.env (além de `ADMIN_NOME` e `ADMIN_EMAIL`), execute `npm run admin:create` e remova `ADMIN_SENHA` do .env após a criação.
+- A API inicia em `http://localhost:3000`. Para criar o primeiro administrador, configure temporariamente `ADMIN_SENHA` em Backend/.env (além de `ADMIN_NOME` e `ADMIN_EMAIL`), execute `npm run admin:create` e remova `ADMIN_SENHA` do .env após a criação.
 
 ## 3. Frontend (Frontend)
-Em outro terminal, instale as dependências do frontend (caso ainda não tenha instalado), confira `Frontend/.env` (`VITE_API_URL=http://localhost:3000`) e inicie o Vite:
+- Em outro terminal, instale as dependências do frontend (caso ainda não tenha instalado), confira `Frontend/.env` (`VITE_API_URL=http://localhost:3000`) e inicie o Vite:
 
 `cd Frontend
 npm ci
 cd ..
 npm run dev:frontend`
 
-O Vite inicia em `http://localhost:5173` (e o preview em `http://localhost:4173`). O CORS do Backend já aceita `FRONTEND_ORIGIN`, `http://localhost:5173`, `http://127.0.0.1:5173`, `http://localhost:4173` e `http://127.0.0.1:4173`.
+- O Vite inicia em `http://localhost:5173` (e o preview em `http://localhost:4173`). O CORS do Backend já aceita `FRONTEND_ORIGIN`, `http://localhost:5173`, `http://127.0.0.1:5173`, `http://localhost:4173` e `http://127.0.0.1:4173`.
 
-Mercado Pago (Checkout Pro)
-O checkout integrado exige `MP_ACCESS_TOKEN` e `MP_WEBHOOK_SECRET` no `Backend/.env`, além de `MP_FRONTEND_URL` (origem pública do site) e `MP_NOTIFICATION_URL` (URL pública completa da API terminando em /webhooks/mercadopago). Para testar localmente, use credenciais de teste e túneis `HTTPS` para expor o site e a API. Cadastre no painel do Mercado Pago exatamente o endereço de webhook informado em `MP_NOTIFICATION_URL`. Não use localhost nesses endereços e nunca envie as credenciais ao frontend.
+### Mercado Pago (Checkout Pro)
 
-Recuperação de senha (Esqueci minha senha)
-O fluxo unificado atende clientes e equipe via POST `/auth/esqueci-senha` e POST `/auth/redefinir-senha`, com tabela recuperacao_senha criada por `npm run db:setup` (ou `npm --prefix Backend run db:migrate`).
+- O checkout integrado exige `MP_ACCESS_TOKEN` e `MP_WEBHOOK_SECRET` no `Backend/.env`, além de `MP_FRONTEND_URL` (origem pública do site) e `MP_NOTIFICATION_URL` (URL pública completa da API terminando em /webhooks/mercadopago). Para testar localmente, use credenciais de teste e túneis `HTTPS` para expor o site e a API. Cadastre no painel do Mercado Pago exatamente o endereço de webhook informado em `MP_NOTIFICATION_URL`. Não use localhost nesses endereços e nunca envie as credenciais ao frontend.
 
-Modo local (sem SMTP configurado): quando `SMTP_HOST, SMTP_USER` e `SMTP_PASS` estão vazios no `Backend/.env` e `NODE_ENV !== "production"` com `PASSWORD_RESET_DEV_PREVIEW=true`, o servidor imprime o código de 6 dígitos e o link no console e retorna modoLocal: true com codigoDesenvolvimento na resposta para facilitar testes locais.
-Modo SMTP (produção ou homologação): preencha `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASS` e `SMTP_FROM` no `Backend/.env` para enviar o código de 6 dígitos e o link `/#/redefinir-senha?token=...` por e-mail via nodemailer.
-Em produção, defina `NODE_ENV=production` ou `PASSWORD_RESET_DEV_PREVIEW=false` para nunca expor códigos na resposta HTTP.
+### Recuperação de senha (Esqueci minha senha)
+
+- O fluxo unificado atende clientes e equipe via POST `/auth/esqueci-senha` e POST `/auth/redefinir-senha`, com tabela recuperacao_senha criada por `npm run db:setup` (ou `npm --prefix Backend run db:migrate`).
+
+- Modo local (sem SMTP configurado): quando `SMTP_HOST, SMTP_USER` e `SMTP_PASS` estão vazios no `Backend/.env` e `NODE_ENV !== "production"` com `PASSWORD_RESET_DEV_PREVIEW=true`, o servidor imprime o código de 6 dígitos e o link no console e retorna modoLocal: true com codigoDesenvolvimento na resposta para facilitar testes locais.
+
+- Modo SMTP (produção ou homologação): preencha `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASS` e `SMTP_FROM` no `Backend/.env` para enviar o código de 6 dígitos e o link `/#/redefinir-senha?token=...` por e-mail via nodemailer.
+
+- Em produção, defina `NODE_ENV=production` ou `PASSWORD_RESET_DEV_PREVIEW=false` para nunca expor códigos na resposta HTTP.
 
 # Estado Atual e Limites
 
