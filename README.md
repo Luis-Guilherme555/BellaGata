@@ -38,7 +38,7 @@ Se você ainda não tem um serviço MySQL/MariaDB rodando localmente:
 ```
 CREATE DATABASE IF NOT EXISTS bellagata CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 ```
-### 4. Confira se DB_HOST, DB_PORT, DB_USER, DB_PASSWORD e DB_NAME em Backend/.env correspondem às credenciais do seu servidor local.
+### 4. Confira se `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD` e `DB_NAME` em `Backend/.env` correspondem às credenciais do seu servidor local.
    
 ## 2. Banco e API (Backend)
 - No terminal, a partir da pasta `BellaGata/`:
