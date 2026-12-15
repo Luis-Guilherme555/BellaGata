@@ -41,7 +41,7 @@ CREATE DATABASE IF NOT EXISTS bellagata CHARACTER SET utf8mb4 COLLATE utf8mb4_un
 ### 4. Confira se DB_HOST, DB_PORT, DB_USER, DB_PASSWORD e DB_NAME em Backend/.env correspondem às credenciais do seu servidor local.
    
 ## 2. Banco e API (Backend)
-- No terminal, a partir da pasta BellaGata/:
+- No terminal, a partir da pasta `BellaGata/`:
 
 `cd Backend
 npm ci
