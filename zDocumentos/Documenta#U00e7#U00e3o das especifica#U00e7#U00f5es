@@ -1,0 +1,23 @@
+Tivemos a ideia de fazer comentários com cores distintas para cada tipo de situação que formos documentar/comentar durante a codificação do site.
+
+Verde (#2ECC71)
+Pesquisas e Documentação
+Links de artigos, documentação oficial, decisões técnicas pesquisadas e referências externas.
+// doc: Usando algoritmo X baseado na doc oficial da API do Stripe https://...
+
+Amarelo (#F1C40F)
+Regra de Negócio, Requisitos Funcionais e Requisitos Não Funcionais.
+Lógica do produto, regras do cliente, permissões de usuários e fluxos de trabalho.
+// biz: Desconto de 10% aplica apenas para usuários do plano Pro ativo.
+sec:
+
+Vermelho (#E74C3C)
+Segurança e Alertas
+Sanitização, tokens, variáveis sensíveis, hashing e proteção contra vulnerabilidades.
+// sec: Token JWT validado pelo Middleware antes de acessar os dados do usuário.
+task:
+
+Laranja (#E67E22)
+Tarefas e Pendências
+Ações a serem feitas no futuro pela equipe antes ou depois do deploy.
+// task: Criar rotina de cronjob para limpar sessões expiradas toda meia-noite.
