@@ -1,2 +1,2 @@
 # BellaGata
-Projeto de TCC desenvolvido para a empresa BellaGata como o intuito de solucionar o problema da empresa. Problema esse que era a necessidade de um site para ajudar na separação de produtos e nos registros de serviços da BellaGata.
+Projeto de TCC desenvolvido para a empresa BellaGata como o intuito de solucionar o problema da empresa. Problema esse que era a necessidade de um site para ajudar na separação de produtos e nos registros de serviços da BellaGata. Projeto esse desenvolvido no Frontend(Vue3 + Vite) e no Backend(Node + Express + MySQL). trabalho realizado pela equipe de Luis Guilherme Farias dos Santos, Victor Hugo Cardoso Batista, Pedro Victor Bahia Pinheiro, Pedro Yuri de Araujo Santo e Yasmin Nunes Andrade.
